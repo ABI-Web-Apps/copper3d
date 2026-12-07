@@ -4,7 +4,7 @@ import apidocConfig from "../apidocConfig.json";
 export default {
   ignoreDeadLinks: false,
   title: "Copper3d API",
-  base: "/copper3d_visualisation/",
+  base: "/copper3d/",
   // Archivo carries the landing page's wordmark; its width axis is what makes the
   // mark read as equipment labelling rather than a default UI sans.
   head: [
@@ -134,7 +134,7 @@ export default {
     },
   },
   themeConfig: {
-    repo: "ABI-Web-Apps/copper3d_visualisation",
+    repo: "ABI-Web-Apps/copper3d",
     nav: [
       { text: "Guide", link: "/guide/nrrd-tools" },
       { text: "Examples", link: "/examples/camera-controls-nrrd" },

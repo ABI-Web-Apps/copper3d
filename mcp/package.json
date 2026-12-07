@@ -27,10 +27,10 @@
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ABI-Web-Apps/copper3d_visualisation.git",
+    "url": "git+https://github.com/ABI-Web-Apps/copper3d.git",
     "directory": "mcp"
   },
-  "homepage": "https://github.com/ABI-Web-Apps/copper3d_visualisation#readme",
+  "homepage": "https://github.com/ABI-Web-Apps/copper3d#readme",
   "engines": {
     "node": ">=18"
   },

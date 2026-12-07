@@ -37,20 +37,20 @@ and pnpm only warn, so the check is repeated where it cannot be scrolled past.
 
 ### Documentation
 
-**https://linkungao.github.io/copper3d_visualisation/** — guides and the full generated API
+**https://abi-web-apps.github.io/copper3d_visualisation/** — guides and the full generated API
 reference, in English and 简体中文.
 
 | | |
 |---|---|
-| [Upgrading to 4.0](https://linkungao.github.io/copper3d_visualisation/guide/upgrading-to-4) | **Start here if you are on 3.x** — three is now a peer dependency |
-| [Patient Orientation](https://linkungao.github.io/copper3d_visualisation/guide/orientation) | Canonical LPS order, `OrientationError`, view labels |
-| [NrrdTools Usage Guide](https://linkungao.github.io/copper3d_visualisation/guide/nrrd-tools) | The segmentation engine, end to end |
-| [Segmentation Module](https://linkungao.github.io/copper3d_visualisation/guide/segmentation-module) | Its architecture and internals |
-| [Load Progress & Errors](https://linkungao.github.io/copper3d_visualisation/guide/load-callbacks) | `loadNrrd` / `loadGltf` options and callbacks |
-| [AI Coding Assistants (MCP)](https://linkungao.github.io/copper3d_visualisation/guide/mcp-server) | Point your assistant at the real API |
-| [API reference](https://linkungao.github.io/copper3d_visualisation/apidist/modules) | Generated from source by TypeDoc |
+| [Upgrading to 4.0](https://abi-web-apps.github.io/copper3d_visualisation/guide/upgrading-to-4) | **Start here if you are on 3.x** — three is now a peer dependency |
+| [Patient Orientation](https://abi-web-apps.github.io/copper3d_visualisation/guide/orientation) | Canonical LPS order, `OrientationError`, view labels |
+| [NrrdTools Usage Guide](https://abi-web-apps.github.io/copper3d_visualisation/guide/nrrd-tools) | The segmentation engine, end to end |
+| [Segmentation Module](https://abi-web-apps.github.io/copper3d_visualisation/guide/segmentation-module) | Its architecture and internals |
+| [Load Progress & Errors](https://abi-web-apps.github.io/copper3d_visualisation/guide/load-callbacks) | `loadNrrd` / `loadGltf` options and callbacks |
+| [AI Coding Assistants (MCP)](https://abi-web-apps.github.io/copper3d_visualisation/guide/mcp-server) | Point your assistant at the real API |
+| [API reference](https://abi-web-apps.github.io/copper3d_visualisation/apidist/modules) | Generated from source by TypeDoc |
 
-The site is built from [`apidocs/`](https://github.com/LinkunGao/copper3d_visualisation/tree/main/apidocs)
+The site is built from [`apidocs/`](https://github.com/ABI-Web-Apps/copper3d_visualisation/tree/main/apidocs)
 with VitePress and deploys to GitHub Pages.
 
 > The old Sphinx site on readthedocs was retired at 3.11.6. It had not been updated since
@@ -78,7 +78,7 @@ assistant sees always matches the version you actually depend on.
 Four read-only tools: `copper3d_search_api`, `copper3d_get_symbol`,
 `copper3d_list_guides`, `copper3d_get_guide`.
 
-Full guide: [AI Coding Assistants (MCP)](https://linkungao.github.io/copper3d_visualisation/guide/mcp-server).
+Full guide: [AI Coding Assistants (MCP)](https://abi-web-apps.github.io/copper3d_visualisation/guide/mcp-server).
 
 **Claude Code** — one command, no path needed:
 
@@ -256,7 +256,7 @@ Every volume comes back in the **canonical voxel order** (`i` → patient Left, 
 `k` → Superior), whatever order its file stores, so each view is the radiological one without
 you doing anything. `volume.orientation` records how the file got there. A file whose patient
 orientation cannot be established is refused through `onError` with an `OrientationError`,
-never guessed at — see [Patient Orientation](https://linkungao.github.io/copper3d_visualisation/guide/orientation).
+never guessed at — see [Patient Orientation](https://abi-web-apps.github.io/copper3d_visualisation/guide/orientation).
 
 > **Breaking in 4.1.0:** the `segmentation` argument was removed —
 > `loadNrrd(url, loadingBar, segmentation, callback, opts)` is now
@@ -917,12 +917,12 @@ Special thanks to [Duke University dataset](https://wiki.cancerimagingarchive.ne
 
 ---
 
-[ci]: https://github.com/LinkunGao/copper3d_visualisation/actions/workflows/ci.yml/badge.svg?branch=main
-[ci-url]: https://github.com/LinkunGao/copper3d_visualisation/actions/workflows/ci.yml
+[ci]: https://github.com/ABI-Web-Apps/copper3d_visualisation/actions/workflows/ci.yml/badge.svg?branch=main
+[ci-url]: https://github.com/ABI-Web-Apps/copper3d_visualisation/actions/workflows/ci.yml
 [npm]: https://img.shields.io/npm/v/copper3d
 [npm-url]: https://www.npmjs.com/package/copper3d
 [docs]: https://img.shields.io/badge/docs-copper3d-blue
-[docs-url]: https://linkungao.github.io/copper3d_visualisation/
+[docs-url]: https://abi-web-apps.github.io/copper3d_visualisation/
 [examples]: https://img.shields.io/badge/copper3d__visualisation-examples-orange
 [examples-url]: https://linkungao.github.io/copper3d_examples
 [nrrd_example]: https://img.shields.io/badge/Nrrd__Segmentation__tool-example-orange

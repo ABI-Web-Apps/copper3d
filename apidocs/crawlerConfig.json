@@ -1,6 +1,6 @@
 {
   "index_name": "copper3d-visualisation",
-  "start_urls": ["https://linkungao.github.io/copper3d_visualisation/"],
+  "start_urls": ["https://abi-web-apps.github.io/copper3d_visualisation/"],
   "rateLimit": 8,
   "maxDepth": 10,
   "selectors": {

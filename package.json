@@ -33,7 +33,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/LinkunGao/copper3d_visualisation.git"
+    "url": "git+https://github.com/ABI-Web-Apps/copper3d_visualisation.git"
   },
   "keywords": [
     "copper3d",
@@ -45,9 +45,9 @@
   "author": "Linkun Gao",
   "license": "Apache-2.0",
   "bugs": {
-    "url": "https://github.com/LinkunGao/copper3d_visualisation/issues"
+    "url": "https://github.com/ABI-Web-Apps/copper3d_visualisation/issues"
   },
-  "homepage": "https://github.com/LinkunGao/copper3d_visualisation#readme",
+  "homepage": "https://github.com/ABI-Web-Apps/copper3d_visualisation#readme",
   "devDependencies": {
     "@rollup/plugin-image": "^2.1.1",
     "@rollup/plugin-replace": "^4.0.0",

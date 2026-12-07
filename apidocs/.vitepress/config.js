@@ -134,7 +134,7 @@ export default {
     },
   },
   themeConfig: {
-    repo: "LinkunGao/copper3d_visualisation",
+    repo: "ABI-Web-Apps/copper3d_visualisation",
     nav: [
       { text: "Guide", link: "/guide/nrrd-tools" },
       { text: "Examples", link: "/examples/camera-controls-nrrd" },

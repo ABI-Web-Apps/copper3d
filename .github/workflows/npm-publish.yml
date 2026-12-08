@@ -35,5 +35,13 @@ jobs:
       - run: npm run build --if-present
       # A release must not go out on a red test suite, even if CI already ran
       # on the commit -- the release can be cut from any ref.
-      - run: npm run test
+      # Its JUnit report is the release's test evidence in the organisation's QMS.
+      - run: npm run test -- --reporter=default --reporter=junit --outputFile.junit=junit/publish.xml
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-publish
+          path: junit/publish.xml
+          if-no-files-found: ignore
       - run: npm publish --provenance

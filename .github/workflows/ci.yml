@@ -40,7 +40,17 @@ jobs:
       # `build` is `tsc && rollup`, so this type-checks as well as bundles.
       - run: npm run build
 
-      - run: npm run test
+      # The JUnit report is the test evidence the organisation's QMS keeps for this commit.
+      # It is named after the job, so the evidence job can match report to gate.
+      - run: npm run test -- --reporter=default --reporter=junit --outputFile.junit=junit/build-and-test.xml
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-build-and-test
+          path: junit/build-and-test.xml
+          if-no-files-found: ignore
 
   # The MCP server is a separate package with its own dependency tree (see
   # mcp/README or the repo README for why this is not an npm workspace), so it

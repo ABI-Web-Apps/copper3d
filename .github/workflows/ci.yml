@@ -6,15 +6,24 @@ on:
   pull_request:
   push:
     branches: [main]
+  # `baseline` is for the QMS: run once by hand on main with it set, to record the legacy
+  # baseline. Releases tagged before that run are listed as "before baseline".
   workflow_dispatch:
+    inputs:
+      baseline:
+        description: Record this main run as the QMS legacy baseline
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
-# A new push to the same branch supersedes the run already in flight.
+# A new push to the same branch supersedes the run already in flight, except on main: every
+# main commit keeps its own run, because the QMS records each one and a cancelled run is not
+# recorded.
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   build-and-test:
@@ -40,7 +49,17 @@ jobs:
       # `build` is `tsc && rollup`, so this type-checks as well as bundles.
       - run: npm run build
 
-      - run: npm run test
+      # The JUnit report is the test evidence the organisation's QMS keeps for this commit.
+      # It is named after the job, so the evidence job can match report to gate.
+      - run: npm run test -- --reporter=default --reporter=junit --outputFile.junit=junit/build-and-test.xml
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-build-and-test
+          path: junit/build-and-test.xml
+          if-no-files-found: ignore
 
   # The MCP server is a separate package with its own dependency tree (see
   # mcp/README or the repo README for why this is not an npm workspace), so it
@@ -63,5 +82,30 @@ jobs:
       - run: npm run build
         working-directory: mcp
 
-      - run: npm run test
+      - run: npm run test -- --reporter=default --reporter=junit --outputFile.junit=../junit/mcp-server.xml
         working-directory: mcp
+
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-mcp-server
+          path: junit/mcp-server.xml
+          if-no-files-found: ignore
+
+  # Hands this run to the organisation's QMS (ABI-Web-Apps/qms). It uploads an SBOM and a
+  # marker artifact; the collector in ABI-Web-Apps/qms-evidence later reads the run, its jobs'
+  # results and the junit-* artifacts, and records the bundle. It acts only on a push to main or
+  # a dispatch on main with `baseline` set, and holds no secret.
+  #
+  # `always()` is the point: a run whose gates failed is recorded too. A gate is matched to its
+  # JUnit by job id, so a gate job keeps no `name:` of its own.
+  evidence:
+    needs: [build-and-test, mcp-server]
+    if: always() && github.event_name != 'pull_request'
+    permissions:
+      contents: read
+    uses: ABI-Web-Apps/qms-workflows/.github/workflows/evidence.yml@v1
+    with:
+      sbom-paths: .
+      baseline: ${{ inputs.baseline == true }}

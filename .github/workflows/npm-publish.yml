@@ -35,5 +35,26 @@ jobs:
       - run: npm run build --if-present
       # A release must not go out on a red test suite, even if CI already ran
       # on the commit -- the release can be cut from any ref.
-      - run: npm run test
+      # Its JUnit report is the release's test evidence in the organisation's QMS.
+      - run: npm run test -- --reporter=default --reporter=junit --outputFile.junit=junit/publish.xml
+      - name: Upload JUnit report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit-publish
+          path: junit/publish.xml
+          if-no-files-found: ignore
       - run: npm publish --provenance
+
+  # Hands the release run to the organisation's QMS (ABI-Web-Apps/qms), so the release's
+  # evidence is the very test run its publish was gated on. It uploads an SBOM and a marker
+  # artifact; the collector in ABI-Web-Apps/qms-evidence records the bundle and the release
+  # pointer. `always()` records a release whose tests or publish failed too.
+  evidence:
+    needs: [publish]
+    if: always()
+    permissions:
+      contents: read
+    uses: ABI-Web-Apps/qms-workflows/.github/workflows/evidence.yml@v1
+    with:
+      sbom-paths: .

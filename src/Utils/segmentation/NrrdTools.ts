@@ -458,6 +458,11 @@ export class NrrdTools {
     this.guiCallbacks?.finishContrastAdjustment();
   }
 
+  /** True while a window change has paused copying the mask layer onto the visible slice. */
+  isMaskOverlayPaused(): boolean {
+    return !this.state.gui_states.viewConfig.readyToUpdate;
+  }
+
   adjustContrast(type: "windowHigh" | "windowLow", delta: number): void {
     if (!this.guiParameterSettings) return;
     const setting = this.guiParameterSettings[type];
@@ -1670,6 +1675,8 @@ export class NrrdTools {
     this.state.protectedData.axis = "z";
     this.state.nrrd_states.view.sizeFactor = this.state.baseCanvasesSize;
     this.state.gui_states.viewConfig.mainAreaSize = this.state.baseCanvasesSize;
+    // A window change left unfinished pauses the mask overlay; a fresh view lifts the pause.
+    this.state.gui_states.viewConfig.readyToUpdate = true;
     this.resetLayerCanvas();
     this.state.protectedData.canvases.drawingCanvas.width =
       this.state.protectedData.canvases.drawingCanvas.width;

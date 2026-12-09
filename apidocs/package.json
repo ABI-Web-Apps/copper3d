@@ -6,7 +6,7 @@
   "scripts": {
     "docs": "npx typedoc --options ./typedoc.json",
     "dev": "node typedoc.js && vitepress dev .",
-    "docs:build": "node typedoc.js && vitepress build .",
+    "docs:build": "node typedoc.js && vitepress build . && node verify-sidebar.js",
     "serve": "node typedoc.js && vitepress serve .",
     "docs:preview": "vitepress preview "
   },

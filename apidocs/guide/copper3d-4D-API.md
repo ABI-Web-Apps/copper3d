@@ -4,7 +4,7 @@ Reference for the changes added to copper3d that let you render a cine MRI (one 
 N cardiac phases) **spatially and temporally aligned** with deforming surface meshes
 (e.g. LV endo/epi), all from raw DICOM + VTK, with one shared clock and proper disposal.
 
-Everything is exported from the package entry (`copper3d_visualisation` / `../ts/index`).
+Everything is exported from the package entry (`copper3d` / `../ts/index`).
 
 > 📖 **Want the "why" behind the API?** See the companion deep dive
 > [4D Heart (MRI + LV Surfaces) Aligned Rendering](./4D-MRI-LV-rendering.md), which walks
@@ -144,7 +144,7 @@ IPP is the **center** of pixel (0,0), so corners are half a pixel out. `PixelSpa
 `[rowSpacing, colSpacing]`; the first IOP vector is the +column-index direction.
 
 ```ts
-import { computeImagePlaneCorners } from "copper3d_visualisation";
+import { computeImagePlaneCorners } from "copper3d";
 
 function computeImagePlaneCorners(
   ipp: number[],     // ImagePositionPatient [x,y,z]

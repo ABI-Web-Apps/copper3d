@@ -4,7 +4,7 @@
 个心动相位)与会形变的模型序列(如左室 endo/epi)在**空间和时间上对齐**渲染,共享一个时钟
 并能正确释放资源。
 
-所有内容都从包入口导出(`copper3d_visualisation` / `../ts/index`)。
+所有内容都从包入口导出(`copper3d` / `../ts/index`)。
 
 > 📖 **想了解 API 背后的原理?** 参见配套的原理详解
 > [4D 心脏（MRI + LV 表面）对齐渲染原理详解](./4D-MRI-LV-rendering.md),它逐步讲清楚
@@ -140,7 +140,7 @@ onBeforeUnmount(() => {
 +列索引方向。
 
 ```ts
-import { computeImagePlaneCorners } from "copper3d_visualisation";
+import { computeImagePlaneCorners } from "copper3d";
 
 function computeImagePlaneCorners(
   ipp: number[],     // ImagePositionPatient [x,y,z]

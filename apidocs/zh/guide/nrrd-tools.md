@@ -673,6 +673,36 @@ nrrdTools.enableContrastDragEvents((step: number, towards: 'horizental' | 'verti
 });
 ```
 
+#### 直接设置窗宽窗位，以及收尾
+
+```typescript
+nrrdTools.setWindowHigh(value);
+nrrdTools.setWindowLow(value);
+nrrdTools.finishWindowAdjustment();   // ← 不是可选的
+```
+
+::: danger `finishWindowAdjustment()` 是必须调用的，不是收尾的客套
+`setWindowHigh` / `setWindowLow` 会**暂停把 mask 图层拷贝到可见切片上**。这是刻意的 —— 在窗宽窗位
+拖动的每一帧都重绘所有 mask，正是当初卡顿的原因 —— 但它意味着在暂停被解除之前 mask 是看不见的，
+而只有 `finishWindowAdjustment()` 能解除它。
+
+把它接到交互结束的那一刻（pointer-up、滑块的 `change`、防抖 —— 凡是代表"拖动结束"的时机）。
+一旦忘了，读片者看到的就是一张没有任何标注的图像，而屏幕上没有任何东西解释原因。
+:::
+
+`isMaskOverlayPaused()` <Badge type="tip" text="4.2.2" /> 把这个状态暴露出来，让宿主可以主动断言，
+而不是等 bug 报告找上门:
+
+```typescript
+nrrdTools.setWindowHigh(1200);
+nrrdTools.isMaskOverlayPaused();      // → true，mask 处于隐藏状态
+nrrdTools.finishWindowAdjustment();
+nrrdTools.isMaskOverlayPaused();      // → false，mask 回来了
+```
+
+`reset()` 同样会解除这个暂停 <Badge type="tip" text="4.2.2" />，因此切换病例时，不会把上一个病例里
+"拖了窗宽但没收尾"留下的卡住状态继承过来。
+
 ### 5.6 暂停标注 —— 只读预览 <Badge type="tip" text="3.10.0" />
 
 ```typescript
@@ -1295,7 +1325,9 @@ nrrdTools.setHeatmapVisible(false);    // 回到 mask 图层
 因此过期的索引不会越界读取。
 
 `HEATMAP_COLORMAP` 是导出的，需要画配套图例时可以用 —— 一个 256 项 RGBA 的
-`Uint8ClampedArray`，按概率字节索引。
+`Uint8ClampedArray`，按概率字节索引。`heatmapThresholdByte(t)`
+<Badge type="tip" text="4.2.1" /> 给出某个 0–1 阈值实际会绘制的最小字节值，这样图例就能把分界线
+标在叠加层真正使用的那个索引上，而不必自己再推一遍。
 
 ### 缩放范围 —— `setMinSizeFactor()` <Badge type="tip" text="3.11.3" />
 
@@ -1660,6 +1692,7 @@ function onChannelColorPicked(hex: string) {
 | | `setHeatmapThreshold(t)` | 低于 `t`（0–1）的概率不绘制；默认 `0.1` |
 | | `setHeatmapOpacity(a)` | 0–1，默认 `0.5`；与 mask 透明度相互独立 |
 | | `HEATMAP_COLORMAP` | *（模块导出）* 256 项 RGBA `Uint8ClampedArray`，用于画图例 |
+| | `heatmapThresholdByte(t)` | *（模块导出）* 某个 0–1 阈值实际绘制的最小字节值 —— 用于在图例上标出分界 |
 | | `setBrushSize(size)` | 为现在使用的涂画擦拭这些刷头物设定那 [最小5, 最大50 ]这域段面之大中小号体积 |
 | | `getBrushSize()` | 要求交探出现在这个画笔刷的大体积给现多少数值啊 |
 | | `setPencilColor(hex)` | 直接把那一串代表特定给拿做以画走着线条模式下才单独生效去展示的那股边线表线颜调换掉色吧 |
@@ -1667,6 +1700,7 @@ function onChannelColorPicked(hex: string) {
 | **对比度** | `setWindowHigh(value)` | 给予特去设上把最高视亮度向高标数值定义 |
 | | `setWindowLow(value)` | 给予专向底层向下那最为向至黑低值的那个定义设定底数区间值 |
 | | `finishWindowAdjustment()` | 当松开发下放结束在做了那些拉调节过后，令令去全局各切面帧一起整体全面执行更新刷上一最新次底图展现吧 |
+| | `isMaskOverlayPaused()` | 窗宽窗位的改动是否仍在隐藏 mask 图层。`finishWindowAdjustment()` 之前为 `true` |
 | | `getSliderMeta(key)` | 特给予前端专门界面拉推条提供给个它必须包含在最低，至上顶及进阶滑的数字全态底包包囊交由了 UI 那边去处理用（支持 key: `"globalAlpha"`, `"layerAlpha"`, `"brushAndEraserSize"` 等） |
 | **动作操作** | `executeAction(action)` | 送指令执跑启动这套: 单次的撤退`"undo"` / 或一次追回`"redo"` / 清这当下一副全图`"clearActiveSliceMask"` / 扫去扫清那整一本满册所有的卷层包`"clearActiveLayerMask"` / 大视角回定复原`"resetZoom"` / 去直接给向外提取拉带载出去现今这个截页面遮版图图去留做别保存用 `"downloadCurrentMask"` / 高斯平滑 `"gaussianSmooth"` |
 | **高斯平滑** | `GaussianSmoother.gaussianSmooth3D(volume, channel, sigma?, spacing?)` | 对 MaskVolume 中指定 channel 的 mask 执行 3D 高斯平滑 |

@@ -1,6 +1,6 @@
 # Copper3D 表面标注 API（Surface Annotation）— 中文文档
 
-> 适用版本：`copper3d_visualisation` v3.6.0-beta 起
+> 适用版本：`copper3d` v3.6.0-beta 起
 > 模块位置：`src/ts/Utils/surfaceAnnotation/`，通过 `copperScene.createSurfaceAnnotator()` 暴露
 
 ## 1. 概述
@@ -22,7 +22,7 @@
 ## 2. 快速开始
 
 ```ts
-import * as Copper from "copper3d_visualisation";
+import * as Copper from "copper3d";
 
 const appRenderer = new Copper.copperRenderer(container, { guiOpen: false });
 const scene = appRenderer.createScene("annot") as Copper.copperScene;
@@ -376,14 +376,14 @@ function removeModel(id: string) {
 ```ts
 import {
   SurfaceAnnotator,            // 值(用于 instanceof / 类型)
-} from "copper3d_visualisation";
+} from "copper3d";
 import type {
   SurfaceAnnotatorOptions,
   Annotation,
   AnnotationMode,
   ExportOptions,
   InteractionState,
-} from "copper3d_visualisation";
+} from "copper3d";
 ```
 
 `createSurfaceAnnotator` 是 `copperScene` 的方法,通过 scene 实例调用。

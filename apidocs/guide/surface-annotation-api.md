@@ -1,6 +1,6 @@
 # Copper3D Surface Annotation API — English
 
-> Available since `copper3d_visualisation` v3.6.0-beta
+> Available since `copper3d` v3.6.0-beta
 > Module: `src/ts/Utils/surfaceAnnotation/`, exposed via `copperScene.createSurfaceAnnotator()`
 
 ## 1. Overview
@@ -22,7 +22,7 @@ Surface annotation lets you draw on the surface of **any 3D model**:
 ## 2. Quick Start
 
 ```ts
-import * as Copper from "copper3d_visualisation";
+import * as Copper from "copper3d";
 
 const appRenderer = new Copper.copperRenderer(container, { guiOpen: false });
 const scene = appRenderer.createScene("annot") as Copper.copperScene;
@@ -375,14 +375,14 @@ From the package root:
 ```ts
 import {
   SurfaceAnnotator,            // value (for instanceof / typing)
-} from "copper3d_visualisation";
+} from "copper3d";
 import type {
   SurfaceAnnotatorOptions,
   Annotation,
   AnnotationMode,
   ExportOptions,
   InteractionState,
-} from "copper3d_visualisation";
+} from "copper3d";
 ```
 
 `createSurfaceAnnotator` is a method on `copperScene`, called on a scene instance.

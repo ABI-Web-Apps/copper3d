@@ -824,9 +824,11 @@ yourself. It throws on an unknown layer, or a channel outside `[1, 255]`.
 | | `setHeatmapThreshold(t)` | Probabilities below `t` (0–1) are not drawn; default `0.1` |
 | | `setHeatmapOpacity(a)` | 0–1, default `0.5`; independent of the mask opacity |
 | | `HEATMAP_COLORMAP` | *(module export)* 256-entry RGBA `Uint8ClampedArray` for a legend |
+| | `heatmapThresholdByte(t)` | *(module export)* The lowest byte a 0–1 threshold draws — mark the cut on a legend |
 | **Contrast** | `setWindowHigh(value)` | Set window high |
 | | `setWindowLow(value)` | Set window low |
-| | `finishWindowAdjustment()` | Repaint all contrast slices after drag ends |
+| | `finishWindowAdjustment()` | Repaint all contrast slices after drag ends. **Required** — windowing pauses the mask overlay until it runs |
+| | `isMaskOverlayPaused()` | Whether a window change is still hiding the mask layer |
 | | `adjustContrast(type, delta)` | Nudge `"windowHigh"` / `"windowLow"` by a delta |
 | | `getSliderMeta(key)` | Slider min/max/step/value for UI config (`"globalAlpha"`, `"layerAlpha"`, `"brushAndEraserSize"`, …) |
 | **Actions** | `executeAction(action, opts?)` | Run: `"undo"` / `"redo"` / `"clearActiveSliceMask"` / `"clearActiveLayerMask"` / `"resetZoom"` / `"downloadCurrentMask"` / `"gaussianSmooth"` (takes `{ sigma? }`) |

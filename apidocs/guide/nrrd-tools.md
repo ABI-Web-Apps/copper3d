@@ -813,6 +813,38 @@ nrrdTools.enableContrastDragEvents((step: number, towards: 'horizental' | 'verti
 });
 ```
 
+##### Setting the window directly, and finishing
+
+```typescript
+nrrdTools.setWindowHigh(value);
+nrrdTools.setWindowLow(value);
+nrrdTools.finishWindowAdjustment();   // ← not optional
+```
+
+::: danger `finishWindowAdjustment()` is required, not a tidy-up
+`setWindowHigh` / `setWindowLow` **pause copying the mask layer onto the visible slice**. That
+is deliberate — repainting every mask on every frame of a window drag is what made dragging
+stutter — but it means the masks are invisible until the pause is lifted, and only
+`finishWindowAdjustment()` lifts it.
+
+Wire it to the end of the interaction (pointer-up, slider `change`, debounce — whatever ends
+the drag). Forget it and the clinician is left looking at an image with no annotations on it,
+with nothing on screen explaining why.
+:::
+
+`isMaskOverlayPaused()` <Badge type="tip" text="4.2.2" /> reports that state, so a host can
+assert it rather than discover it from a bug report:
+
+```typescript
+nrrdTools.setWindowHigh(1200);
+nrrdTools.isMaskOverlayPaused();      // → true, masks hidden
+nrrdTools.finishWindowAdjustment();
+nrrdTools.isMaskOverlayPaused();      // → false, masks back
+```
+
+`reset()` also lifts the pause <Badge type="tip" text="4.2.2" />, so a case switch cannot
+inherit a stuck overlay from a window drag that was never finished on the previous case.
+
 #### 5.6 Suspending annotation — read-only preview <Badge type="tip" text="3.10.0" />
 
 ```typescript
@@ -1542,7 +1574,9 @@ after an axis switch the slice index is clamped to the new axis's range, so a st
 cannot read past the end.
 
 `HEATMAP_COLORMAP` is exported if you need to draw a matching legend — a `Uint8ClampedArray`
-of 256 RGBA entries, indexed by the probability byte.
+of 256 RGBA entries, indexed by the probability byte. `heatmapThresholdByte(t)`
+<Badge type="tip" text="4.2.1" /> gives the lowest byte a 0–1 threshold draws, so a legend can
+mark the cut at exactly the index the overlay uses rather than re-deriving it.
 
 #### Canvas size scaling
 
@@ -2151,13 +2185,15 @@ cap it below what the byte allows. Capping it lower is your product's call, not 
 | | `setHeatmapThreshold(t)` | Probabilities below `t` (0–1) are not drawn; default `0.1` |
 | | `setHeatmapOpacity(a)` | 0–1, default `0.5`; independent of the mask opacity |
 | | `HEATMAP_COLORMAP` | *(module export)* 256-entry RGBA `Uint8ClampedArray` for a legend |
+| | `heatmapThresholdByte(t)` | *(module export)* The lowest byte a 0–1 threshold draws — mark the cut on a legend |
 | | `setBrushSize(size)` | Set brush/eraser size [5, 50], updates cursor |
 | | `getBrushSize()` | Read current brush size |
 | | `setPencilColor(hex)` | Set pencil stroke color (hex string) |
 | | `getPencilColor()` | Read current pencil color |
 | **Contrast** | `setWindowHigh(value)` | Set window high (image contrast), call `finishWindowAdjustment()` after drag |
 | | `setWindowLow(value)` | Set window low (image center) |
-| | `finishWindowAdjustment()` | Repaint all contrast slices after drag ends |
+| | `finishWindowAdjustment()` | Repaint all contrast slices after drag ends. **Required** — windowing pauses the mask overlay until it runs |
+| | `isMaskOverlayPaused()` | Whether a window change is still hiding the mask layer |
 | | `getSliderMeta(key)` | Get slider min/max/step/value for UI config (`"globalAlpha"`, `"layerAlpha"`, `"brushAndEraserSize"`, etc.) |
 | **Actions** | `executeAction(action)` | Run named action: `"undo"`, `"redo"`, `"clearActiveSliceMask"`, `"clearActiveLayerMask"`, `"resetZoom"`, `"downloadCurrentMask"`, `"gaussianSmooth"` |
 | **Gaussian Smoothing** | `GaussianSmoother.gaussianSmooth3D(volume, channel, sigma?, spacing?)` | Apply 3D Gaussian smoothing to a MaskVolume channel |

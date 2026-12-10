@@ -105,7 +105,7 @@ jobs:
     if: always() && github.event_name != 'pull_request'
     permissions:
       contents: read
-    uses: ABI-Web-Apps/qms-workflows/.github/workflows/evidence.yml@v1
+    uses: ABI-CTT-Group/qms-workflows/.github/workflows/evidence.yml@v1
     with:
       sbom-paths: .
       baseline: ${{ inputs.baseline == true }}
